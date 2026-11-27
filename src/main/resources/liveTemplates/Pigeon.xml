@@ -1,0 +1,52 @@
+<templateSet group="Flutter Pigeon">
+    <template name="pigeoncfg"
+              value="@ConfigurePigeon(&#10;  PigeonOptions(&#10;    dartOut: '$DART_OUT$',&#10;    dartOptions: DartOptions(),&#10;    kotlinOut: '$KOTLIN_OUT$',&#10;    kotlinOptions: KotlinOptions(package: '$KOTLIN_PKG$'),&#10;    swiftOut: '$SWIFT_OUT$',&#10;    swiftOptions: SwiftOptions(),&#10;    $END$&#10;  ),&#10;)"
+              description="Insert @ConfigurePigeon with PigeonOptions"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="DART_OUT" expression="" defaultValue="&quot;lib/src/pigeon/messages.g.dart&quot;" alwaysStopAt="true"/>
+        <variable name="KOTLIN_OUT" expression="" defaultValue="&quot;android/app/src/main/kotlin/com/example/app/Messages.g.kt&quot;" alwaysStopAt="true"/>
+        <variable name="KOTLIN_PKG" expression="" defaultValue="&quot;com.example.app&quot;" alwaysStopAt="true"/>
+        <variable name="SWIFT_OUT" expression="" defaultValue="&quot;ios/Runner/Pigeon/Messages.g.swift&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="PIGEON_DART_CONTEXT" value="true"/>
+        </context>
+    </template>
+
+    <template name="pigeonfile"
+              value="import 'package:pigeon/pigeon.dart';&#10;&#10;@ConfigurePigeon(&#10;  PigeonOptions(&#10;    dartOut: '$DART_OUT$',&#10;    dartOptions: DartOptions(),&#10;    kotlinOut: '$KOTLIN_OUT$',&#10;    kotlinOptions: KotlinOptions(package: '$KOTLIN_PKG$'),&#10;    swiftOut: '$SWIFT_OUT$',&#10;    swiftOptions: SwiftOptions(),&#10;  ),&#10;)&#10;&#10;@HostApi()&#10;abstract class $API_NAME$ {&#10;  $END$&#10;}"
+              description="Full Pigeon schema file boilerplate"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="DART_OUT" expression="" defaultValue="&quot;lib/src/pigeon/messages.g.dart&quot;" alwaysStopAt="true"/>
+        <variable name="KOTLIN_OUT" expression="" defaultValue="&quot;android/app/src/main/kotlin/com/example/app/Messages.g.kt&quot;" alwaysStopAt="true"/>
+        <variable name="KOTLIN_PKG" expression="" defaultValue="&quot;com.example.app&quot;" alwaysStopAt="true"/>
+        <variable name="SWIFT_OUT" expression="" defaultValue="&quot;ios/Runner/Pigeon/Messages.g.swift&quot;" alwaysStopAt="true"/>
+        <variable name="API_NAME" expression="" defaultValue="&quot;NativeBridgeApi&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="PIGEON_DART_CONTEXT" value="true"/>
+        </context>
+    </template>
+
+    <template name="pigeonhost"
+              value="@HostApi()&#10;abstract class $API_NAME$ {&#10;  $END$&#10;}"
+              description="Insert Pigeon @HostApi interface"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="API_NAME" expression="" defaultValue="&quot;NativeBridgeApi&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="PIGEON_DART_CONTEXT" value="true"/>
+        </context>
+    </template>
+
+    <template name="pigeonflutter"
+              value="@FlutterApi()&#10;abstract class $API_NAME$ {&#10;  $END$&#10;}"
+              description="Insert Pigeon @FlutterApi interface"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="API_NAME" expression="" defaultValue="&quot;FlutterCallbackApi&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="PIGEON_DART_CONTEXT" value="true"/>
+        </context>
+    </template>
+</templateSet>

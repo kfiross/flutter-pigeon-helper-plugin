@@ -1,0 +1,64 @@
+<!-- id, name, version, description, change-notes, vendor and idea-version are
+     filled in from build.gradle.kts / gradle.properties at build time. -->
+<idea-plugin>
+    <id>com.kfiross.pigeon-helper</id>
+    <name>Flutter Pigeon Helper</name>
+    <vendor url="https://github.com/kfiross">kfiross</vendor>
+
+    <!-- Platform + Lang only: available in Android Studio, WebStorm and every other IntelliJ-based IDE. -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <defaultLiveTemplates file="/liveTemplates/Pigeon.xml"/>
+        <liveTemplateContext
+                contextId="PIGEON_DART_CONTEXT"
+                implementation="com.kfiross.pigeonhelper.DartLiveTemplateContext"/>
+        <notificationGroup id="Pigeon Helper" displayType="BALLOON"/>
+        <editorNotificationProvider implementation="com.kfiross.pigeonhelper.PigeonSchemaNotificationProvider"/>
+    </extensions>
+
+    <actions>
+        <!-- Run generator: editor + Project view context menus, Ctrl+Alt+P -->
+        <action id="com.kfiross.pigeonhelper.RunPigeonAction"
+                class="com.kfiross.pigeonhelper.RunPigeonAction"
+                text="Generate Pigeon Files"
+                description="Run 'dart run pigeon' on the selected Pigeon schema file"
+                icon="AllIcons.Actions.Execute">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt P"/>
+        </action>
+
+        <!-- File › New › Pigeon Schema File (also in the Project view's New menu) -->
+        <action id="com.kfiross.pigeonhelper.NewPigeonSchemaAction"
+                class="com.kfiross.pigeonhelper.NewPigeonSchemaAction"
+                text="Pigeon Schema File"
+                description="Create a new Pigeon schema file with @ConfigurePigeon and a @HostApi"
+                icon="AllIcons.FileTypes.Text">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+        </action>
+
+        <!-- Code › Generate (Alt+Insert / ⌘N) inside Pigeon schema files -->
+        <group id="com.kfiross.pigeonhelper.GenerateGroup">
+            <separator/>
+            <action id="com.kfiross.pigeonhelper.InsertDataClass"
+                    class="com.kfiross.pigeonhelper.InsertPigeonDataClassAction"
+                    text="Pigeon Data Class…"
+                    description="Insert a Pigeon data class with fields"/>
+            <action id="com.kfiross.pigeonhelper.InsertHostApi"
+                    class="com.kfiross.pigeonhelper.InsertPigeonHostApiAction"
+                    text="Pigeon @HostApi…"
+                    description="Insert a @HostApi interface (implemented natively)"/>
+            <action id="com.kfiross.pigeonhelper.InsertFlutterApi"
+                    class="com.kfiross.pigeonhelper.InsertPigeonFlutterApiAction"
+                    text="Pigeon @FlutterApi…"
+                    description="Insert a @FlutterApi interface (implemented in Dart)"/>
+            <action id="com.kfiross.pigeonhelper.InsertEnum"
+                    class="com.kfiross.pigeonhelper.InsertPigeonEnumAction"
+                    text="Pigeon Enum…"
+                    description="Insert a Pigeon enum"/>
+            <add-to-group group-id="GenerateGroup" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>

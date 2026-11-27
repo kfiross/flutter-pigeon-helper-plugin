@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- Flutter Pigeon Helper: original pigeon mark (light theme) -->
+  <path d="M5 26 C 9 17, 17 13, 25 14 C 29 14.5, 31.5 16.5, 31 19 C 30 26, 23 31, 13 30 Z" fill="#5A67D8"/>
+  <path d="M12 25 C 15 19, 21 17, 27 18 C 24 23, 19 26, 12 25 Z" fill="#A3BFFA"/>
+  <circle cx="26.5" cy="12.5" r="4.5" fill="#5A67D8"/>
+  <circle cx="27.6" cy="11.6" r="1.1" fill="#FFFFFF"/>
+  <path d="M30.6 11.2 L 35 12.6 L 30.8 14.2 Z" fill="#F6AD55"/>
+  <path d="M5 26 L 2 31 L 9 28.5 Z" fill="#434190"/>
+  <path d="M16 30 L 15 34 M 20 29.4 L 20 34" stroke="#F6AD55" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
